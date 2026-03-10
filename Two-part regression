@@ -1,0 +1,14 @@
+TITLE: Two-part regression at instance0
+DATA: FILE = dat_ins0_m1.dat;
+VARIABLE: NAMES = ID lo si alc mdd age sex inc eth edu1-edu3;
+          USEVARIABLES = lo age sex inc eth edu1-edu3 u positive;
+          CATEGORICAL = u;
+DATA TWOPART: NAMES = alc;
+              BINARY = u;
+              CONTINUOUS = positive;
+              !TRANSFORM = NONE;!default is log transform
+ANALYSIS: ESTIMATOR = ML;
+          !LINK = PROBIT;! default is logit
+          BOOTSTRAP = 3000;
+MODEL: positive u ON lo age sex inc eth edu1-edu3;
+OUTPUT:CINTERVAL(BOOTSTRAP) STANDARDIZED TECH1 TECH8; 
