@@ -1,0 +1,43 @@
+DATA: FILE = dat_online_m1.dat;
+VARIABLE: NAMES = ID auditc auditd dep lo si age agegap sex inc eth edu1-edu3;
+          USEVARIABLES = auditc auditd dep lo si age sex inc eth edu1-edu3;
+          classes = c(3);
+ANALYSIS: TYPE = MIXTURE;
+MODEL: 
+       %overall%
+       auditc ON dep lo si age sex inc eth edu1-edu3;
+       auditd ON dep lo si age sex inc eth edu1-edu3;
+
+       dep ON lo age sex inc eth edu1-edu3;
+       si ON lo age sex inc eth edu1-edu3;
+
+       dep WITH si;
+       auditc WITH auditd;
+
+       %c#1%
+       auditc ON dep lo si age sex inc eth edu1-edu3;
+       auditd ON dep lo si age sex inc eth edu1-edu3;
+
+       dep ON lo age sex inc eth edu1-edu3;
+       si ON lo age sex inc eth edu1-edu3;
+
+       dep WITH si;
+       auditc WITH auditd;
+
+       %c#2%
+       auditc ON dep lo si age sex inc eth edu1-edu3;
+       auditd ON dep lo si age sex inc eth edu1-edu3;
+
+       dep ON lo age sex inc eth edu1-edu3;
+       si ON lo age sex inc eth edu1-edu3;
+
+       dep WITH si;
+       auditc WITH auditd;
+
+MODEL INDIRECT:
+       auditc IND lo;
+       auditd IND lo;
+Savedata:
+       file is membership_mixture_online_c3.txt;
+       save is cprob;
+OUTPUT:CINTERVAL STANDARDIZED TECH11 TECH14;
